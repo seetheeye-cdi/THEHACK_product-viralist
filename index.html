@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>콘텐츠 제작 기획안 — THE해커톤</title>
+  <meta name="description" content="THE해커톤 콘텐츠 제작 Final Deck. 오직 시장에서 증명하라.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="콘텐츠 제작 기획안 — THE해커톤">
+  <meta property="og:description" content="대한민국 최고의 프로덕트 빌더 80명이 매출로 승부하는 해커톤. 글로벌 OTT 콘텐츠 제작 기획안.">
+  <meta property="og:image" content="og.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Press+Start+2P&display=swap" />
+  <style>
+    *, *::before, *::after { padding: 0; margin: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+      --bg-base: #131714;
+      --bg-emphasis: #eef3ef;
+      --fg-base: #eef3ef;
+      --fg-add: rgba(238,243,239,0.72);
+      --fg-opt: rgba(238,243,239,0.48);
+      --brand: #131714;
+      --cw: 960px;
+    }
+
+    html {
+      -moz-text-size-adjust: none;
+      -webkit-text-size-adjust: none;
+      text-size-adjust: none;
+      font-synthesis: none;
+      letter-spacing: -0.03em;
+      background: var(--bg-base);
+      color: #f5f5f5;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body { min-height: 100vh; line-height: 1.5; overflow-x: hidden; }
+    h1, h2, h3, h4 { line-height: 1.1; text-wrap: balance; }
+    a { color: currentColor; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* --- FADE IN --- */
+    .fi { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease-out, transform 0.7s ease-out; transition-delay: var(--d, 0ms); }
+    .fi.v { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { .fi { transition: none; transform: none; opacity: 1; } }
+
+    /* --- HERO --- */
+    .hero {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 100%; min-height: 100dvh; background: var(--black); overflow: hidden;
+      position: relative; padding: 60px 10px;
+    }
+    .hero-svg { display: block; width: calc(100% - 20px); max-width: 960px; margin: 0 auto; }
+    .hero-badge {
+      margin-top: 60px; text-align: center; font-size: 24px; font-weight: 400;
+      color: var(--white); line-height: 1.5;
+    }
+    .hero-badge strong { font-weight: 700; background: var(--white); color: var(--black); padding: 0 6px; }
+    .hero-meta {
+      margin-top: 32px; display: flex; gap: 32px; flex-wrap: wrap; justify-content: center;
+      font-size: 16px; color: var(--fg-add);
+    }
+
+    /* --- SECTION BASES --- */
+    .sec-black {
+      display: flex; flex-direction: column; align-items: center;
+      width: 100%; background: var(--black); padding: 120px 10px 160px; gap: 120px;
+    }
+    .sec-white {
+      display: flex; flex-direction: column; align-items: center;
+      width: 100%; background: var(--white); padding: 120px 10px 80px; gap: 32px;
+    }
+    .inner { width: var(--cw); max-width: 100%; }
+
+    /* --- HEADINGS --- */
+    .heading { display: flex; flex-direction: column; align-items: center; gap: 50px; text-align: center; }
+    .h2 { font-size: 48px; font-weight: 800; line-height: 1.4; }
+    .h2-white { color: var(--white); }
+    .h2-black { color: var(--brand); }
+    .sub { font-size: 28px; font-weight: 400; line-height: 1.5; }
+    .sub strong { font-weight: 700; }
+
+    /* --- SECTION HEADER (title + highlight) --- */
+    .sh { display: flex; justify-content: space-between; align-items: center; width: var(--cw); max-width: 100%; }
+    .sh-title { font-size: 40px; font-weight: 400; line-height: 48px; }
+    .sh-hl {
+      display: inline-flex; align-items: center; padding: 0 4px;
+      font-weight: 600; font-size: 40px; line-height: 48px;
+    }
+    .sh-hl-dark { background: var(--white); color: var(--black); }
+    .sh-hl-light { background: var(--bg-base); color: var(--fg-base); }
+
+    /* --- TAGS --- */
+    .tag {
+      border: 2px solid var(--white); border-radius: 35px;
+      padding: 14px 23px; font-size: 24px; font-weight: 400;
+      color: var(--white); line-height: 24px; white-space: nowrap;
+    }
+    .tag-wrap { display: flex; flex-wrap: wrap; gap: 14px 10px; align-items: center; }
+
+    /* --- GRID --- */
+    .grid-row { display: flex; gap: 16px; }
+    .grid-cell {
+      flex: 1 0 0; border: 2px solid var(--white); padding: 20px;
+      display: flex; flex-direction: column; gap: 6px; min-width: 0;
+    }
+    .gc-title { font-size: 24px; font-weight: 600; color: var(--fg-base); line-height: 32px; }
+    .gc-desc { font-size: 16px; font-weight: 400; color: var(--fg-add); line-height: 24px; }
+
+    /* --- PEOPLE CARDS --- */
+    .cards-area { width: var(--cw); max-width: 100%; position: relative; }
+    .cards-viewport { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
+    .cards-viewport::-webkit-scrollbar { display: none; }
+    .cards-row { display: flex; gap: 16px; }
+    .p-card { display: flex; flex-direction: column; width: 360px; min-width: 360px; height: 460px; flex-shrink: 0; scroll-snap-align: start; }
+    .p-card-top { display: flex; height: 230px; flex-shrink: 0; }
+    .p-card-photo {
+      width: 230px; height: 230px; object-fit: cover; object-position: top center;
+      background: #222; flex-shrink: 0;
+    }
+    .p-card-avatar {
+      width: 230px; height: 230px; background: #222; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 72px; font-weight: 800; color: var(--fg-opt);
+    }
+    .p-card-logo-area {
+      width: 130px; height: 230px; display: flex; align-items: center; justify-content: center;
+      background: var(--bg-base); padding: 20px; overflow: clip;
+    }
+    .p-card-org-logo { width: 90px; height: 90px; object-fit: contain; }
+    .p-card-logo-text { font-size: 14px; font-weight: 600; color: var(--fg-add); text-align: center; }
+    .p-card-bottom {
+      flex: 1; display: flex; flex-direction: column;
+      background: var(--bg-base); padding: 20px; gap: 17px;
+    }
+    .p-name { font-size: 24px; font-weight: 600; color: var(--fg-base); line-height: 32px; }
+    .p-role { font-size: 18px; font-weight: 500; color: var(--fg-add); line-height: 26px; }
+    .p-bio { font-size: 16px; font-weight: 400; color: var(--fg-opt); line-height: 24px; }
+
+    /* --- NAV BUTTONS --- */
+    .nav-btn {
+      position: absolute; top: 50%; width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--white); background: rgba(0,0,0,0.6);
+      color: var(--white); font-size: 20px; cursor: pointer; z-index: 1;
+    }
+    .nav-btn:hover { background: var(--white); color: var(--black); }
+    .nav-btn-l { left: -64px; }
+    .nav-btn-r { right: -64px; }
+
+    /* --- STATS --- */
+    .stat-row { display: flex; gap: 16px; width: var(--cw); max-width: 100%; }
+    .stat-box {
+      flex: 1; background: var(--bg-base); border: 1px solid var(--white);
+      padding: 32px 20px; text-align: center;
+    }
+    .stat-num { font-size: 48px; font-weight: 800; color: var(--white); line-height: 1; margin-bottom: 8px; }
+    .stat-label { font-size: 16px; color: var(--fg-add); line-height: 24px; }
+
+    /* --- MANIFESTO --- */
+    .manifesto {
+      width: var(--cw); max-width: 100%; display: flex; flex-direction: column;
+      align-items: center; text-align: center; gap: 50px; margin-bottom: 128px;
+    }
+    .manifesto-h { font-size: 48px; font-weight: 800; line-height: 1.4; white-space: pre-line; }
+    .manifesto-body { font-size: 28px; font-weight: 400; line-height: 1.5; white-space: pre-line; }
+    .manifesto-bold { font-weight: 700; }
+
+    /* --- COLUMNS --- */
+    .cols { display: flex; gap: 16px; width: var(--cw); max-width: 100%; }
+    .col { flex: 1 0 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .sub-card {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 20px; background: var(--bg-base); color: var(--fg-base);
+    }
+    .sub-card-title { font-size: 24px; font-weight: 600; line-height: 32px; }
+    .sub-card-desc { font-size: 20px; font-weight: 400; line-height: 28px; }
+    .sub-card-icon { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; }
+    .main-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      gap: 40px; padding: 20px; background: var(--bg-base); color: var(--fg-base); height: 100%;
+    }
+    .main-card-title { font-size: 24px; font-weight: 600; line-height: 32px; }
+    .main-card-desc { font-size: 20px; font-weight: 500; line-height: 28px; color: var(--fg-add); }
+    .notes { color: var(--fg-opt); padding-left: 16px; font-size: 16px; line-height: 24px; }
+    .bar-row { display: flex; gap: 8px; }
+    .bar-80 { height: 16px; width: 80%; background: var(--bg-emphasis); }
+    .bar-20 { height: 16px; width: 20%; background: var(--bg-emphasis); }
+    .ratio-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .ratio-label { display: flex; flex-direction: column; gap: 2px; }
+    .ratio-text { font-size: 16px; color: var(--fg-add); }
+    .ratio-val { font-size: 20px; font-weight: 600; }
+
+    /* --- PRIZE --- */
+    .prize-grid { display: flex; gap: 8px; margin-top: 8px; }
+    .prize-card {
+      flex: 1; display: flex; align-items: center; gap: 12px;
+      padding: 20px; border: 3px solid var(--black);
+    }
+    .prize-icon { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
+    .prize-rank { font-size: 16px; font-weight: 400; color: var(--brand); }
+    .prize-amount { font-size: 20px; font-weight: 600; color: var(--brand); }
+
+    /* --- ZIGZAG TIMELINE --- */
+    .zigzag { display: flex; flex-direction: column; padding: 20px 0; }
+    .zz-top { display: flex; gap: 32px; padding-right: 32px; }
+    .zz-bottom { display: flex; gap: 32px; padding-left: 32px; }
+    .zz-col { flex: 1 0 0; display: flex; flex-direction: column; padding-left: 32px; min-width: 0; height: 208px; }
+    .zz-card {
+      flex: 1 0 0; width: 100%; background: var(--bg-base); border: 1px solid var(--white);
+      padding: 20px; display: flex; flex-direction: column; gap: 4px; justify-content: center;
+    }
+    .zz-date { font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.72); line-height: 24px; }
+    .zz-title { font-size: 20px; font-weight: 600; color: var(--fg-base); line-height: 28px; }
+    .zz-branch { width: 1px; flex: 1 0 0; background: var(--white); }
+    .zz-hline { width: 100%; height: 1px; background: var(--white); flex-shrink: 0; }
+
+    /* --- PARTNERS --- */
+    .partners-sec {
+      display: flex; flex-direction: column; align-items: center;
+      width: 100%; background: var(--white); padding: 80px 10px; gap: 80px;
+    }
+    .backed-title {
+      font-size: 32px; font-weight: 400; color: var(--black); text-align: center;
+      font-family: 'Libre Baskerville', 'Georgia', 'Times New Roman', serif;
+    }
+    .p-group { display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 10px; }
+    .p-group-label { font-size: 24px; font-weight: 400; color: var(--black); line-height: 24px; }
+    .logo-row { display: flex; align-items: center; justify-content: center; gap: 80px; flex-wrap: wrap; color: var(--black); }
+    .partner-logo { height: 45px; width: auto; object-fit: contain; filter: grayscale(1); }
+    .partner-logo-sq { height: 52px; border-radius: 8px; }
+
+    /* --- FOOTER --- */
+    .footer {
+      display: flex; justify-content: center; width: 100%;
+      background: var(--black); padding: 24px 10px 155px;
+    }
+    .footer-inner { display: flex; flex-direction: column; gap: 40px; width: var(--cw); max-width: 100%; }
+    .footer-brand { font-size: 36px; font-weight: 700; color: var(--white); line-height: 24px; }
+    .footer-tag { font-size: 24px; font-weight: 400; color: var(--white); line-height: 24px; }
+    .footer-socials { display: flex; gap: 40px; align-items: center; padding: 10px 0; }
+    .footer-social { display: flex; align-items: center; justify-content: center; opacity: 0.7; transition: opacity 0.15s; }
+    .footer-social:hover { opacity: 1; }
+    .footer-social img { height: 40px; width: auto; object-fit: contain; display: block; }
+    .footer-copy { font-size: 24px; font-weight: 400; color: var(--white); line-height: 24px; padding: 30px 0; }
+
+    /* --- MOBILE TIMELINE --- */
+    .mobile-tl { display: none; }
+    .mobile-tl-card {
+      background: var(--bg-base); border: 1px solid var(--white);
+      padding: 16px; display: flex; flex-direction: column; gap: 4px;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 767px) {
+      .sec-black { padding: 60px 16px 80px; gap: 60px; }
+      .sec-white { padding: 60px 16px 48px; gap: 20px; }
+      .heading { gap: 24px; }
+      .h2 { font-size: 26px; }
+      .sub { font-size: 16px; }
+      .sh { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .sh-title { font-size: 20px; line-height: 28px; }
+      .sh-hl { font-size: 20px; line-height: 28px; }
+      .hero-badge { font-size: 16px; }
+      .hero-meta { flex-direction: column; gap: 8px; align-items: center; font-size: 14px; }
+      .stat-row { flex-direction: column; }
+      .stat-num { font-size: 32px; }
+      .tag { border-width: 1px; padding: 8px 14px; font-size: 14px; line-height: 18px; }
+      .tag-wrap { gap: 8px 6px; }
+      .grid-row { flex-direction: column; gap: 10px; }
+      .grid-cell { border-width: 1px; padding: 14px; }
+      .gc-title { font-size: 16px; line-height: 22px; }
+      .gc-desc { font-size: 13px; line-height: 19px; }
+      .p-card { width: 280px; min-width: 280px; height: 380px; }
+      .p-card-top { height: 180px; }
+      .p-card-photo { width: 180px; height: 180px; }
+      .p-card-avatar { width: 180px; height: 180px; font-size: 48px; }
+      .p-card-logo-area { width: 100px; height: 180px; padding: 12px; }
+      .p-card-org-logo { width: 64px; height: 64px; }
+      .p-card-bottom { height: 200px; padding: 14px; gap: 10px; }
+      .p-name { font-size: 20px; line-height: 28px; }
+      .p-role { font-size: 14px; line-height: 20px; }
+      .p-bio { font-size: 13px; line-height: 19px; }
+      .nav-btn { display: none; }
+      .cols { flex-direction: column; }
+      .manifesto { gap: 24px; margin-bottom: 48px; }
+      .manifesto-h { font-size: 26px; }
+      .manifesto-body { font-size: 16px; }
+      .zigzag { display: none; }
+      .mobile-tl { display: flex; flex-direction: column; gap: 12px; }
+      .partners-sec { padding: 48px 16px; gap: 40px; }
+      .backed-title { font-size: 22px; }
+      .p-group { gap: 20px; }
+      .p-group-label { font-size: 16px; }
+      .logo-row { gap: 24px 32px; }
+      .partner-logo { height: 30px; filter: grayscale(1); }
+      .partner-logo-sq { height: 36px; }
+      .footer { padding: 24px 16px 80px; }
+      .footer-inner { gap: 24px; }
+      .footer-brand { font-size: 24px; }
+      .footer-tag { font-size: 16px; line-height: 22px; }
+      .footer-socials { gap: 24px; }
+      .footer-social img { height: 28px; }
+      .footer-copy { font-size: 14px; padding: 20px 0; }
+      .sub-card-title { font-size: 18px; line-height: 24px; }
+      .sub-card-desc { font-size: 15px; line-height: 22px; }
+      .sub-card-icon { width: 48px; height: 48px; }
+      .main-card { padding: 16px; gap: 24px; }
+      .main-card-title { font-size: 18px; line-height: 24px; }
+      .main-card-desc { font-size: 15px; line-height: 22px; }
+      .notes { font-size: 13px; line-height: 20px; }
+      .prize-grid { flex-direction: column; }
+      .prize-card { border-width: 2px; padding: 14px; }
+      .prize-amount { font-size: 16px; }
+    }
+
+    *:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+    .sec-black *:focus-visible, .hero *:focus-visible, .footer *:focus-visible { outline-color: var(--white); }
+  </style>
+  <noscript><style>.fi { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">THE해커톤 — 콘텐츠 제작 기획안</h1>
+  <svg class="hero-svg" viewBox="930 0 1276 309" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="THE해커톤">
+    <path d="M1025.06 27.7271H938.222V16.2746H1123.47V27.7271H1036.63V162.866H1025.06V27.7271Z" fill="white"/>
+    <path d="M1153.57 83.844H1315.66V16.2746H1327.24V162.866H1315.66V95.2964H1153.57V162.866H1141.99V16.2746H1153.57V83.844Z" fill="white"/>
+    <path d="M1531.01 151.413V162.866H1345.76V151.413H1531.01Z" fill="white"/><path d="M1531.01 95.2964H1345.76V83.844H1531.01V95.2964Z" fill="white"/><path d="M1531.01 27.7271H1345.76V16.2746H1531.01V27.7271Z" fill="white"/>
+    <path d="M1763.73 83.8439H1786.88V16.2745H1798.46V162.866H1786.88V95.2963H1763.73V162.866H1752.15V16.2745H1763.73V83.8439Z" fill="white"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M1740.57 162.866H1613.22V62.0842H1740.57V162.866ZM1624.79 151.413H1728.99V73.5367H1624.79V151.413Z" fill="white"/>
+    <path d="M1740.57 50.6318H1613.22V39.1794H1740.57V50.6318Z" fill="white"/><path d="M1740.57 16.2745V27.7269H1613.22V16.2745H1740.57Z" fill="white"/>
+    <path d="M2002.23 162.866H1990.65V62.0842H1967.5V162.866H1955.92V62.0842H1816.99V50.6318H1955.92V27.7269H1816.99V16.2745H1967.5V50.6318H1990.65V16.2745H2002.23V162.866Z" fill="white"/>
+    <path d="M2032.33 151.413H2206V162.866H2020.76V119.346H2032.33V151.413Z" fill="white"/>
+    <path d="M2206 73.5367H2119.17V96.4415H2206V107.894H2020.76V96.4415H2107.59V73.5367H2020.76V16.2745H2206V27.7269H2032.33V39.1794H2206V50.6318H2032.33V62.0842H2206V73.5367Z" fill="white"/>
+  </svg>
+  <p class="hero-subtitle" style="margin-top:32px;font-size:28px;font-weight:700;color:var(--white);letter-spacing:-0.02em">오직 시장에서 증명하라.</p>
+  <p class="hero-badge">
+    프로덕트 빌더를 세계 앞에 세운다.<br>
+    <strong>Content Production Final Deck</strong>
+  </p>
+  <div class="hero-meta">
+    <span>2026.03.21 — 03.28</span>
+    <span>80명 참가 / 400+ 지원</span>
+    <span>글로벌 OTT 송출 목표</span>
+  </div>
+</section>
+
+<!-- BACKED BY GIANTS -->
+<section class="partners-sec">
+  <div class="fi"><p class="backed-title">Backed by Giants</p></div>
+  <div class="fi p-group" style="--d:90ms">
+    <p class="p-group-label">Main Partner</p>
+    <div class="logo-row">
+      <img class="partner-logo" src="partners/sazze.svg" alt="SAZZE Partners">
+      <img class="partner-logo" src="partners/candid.svg" alt="Candid">
+    </div>
+  </div>
+  <div class="fi p-group" style="--d:180ms">
+    <p class="p-group-label">Infra Partner</p>
+    <div class="logo-row">
+      <img class="partner-logo" src="partners/openai.svg" alt="OpenAI">
+    </div>
+  </div>
+  <div class="fi p-group" style="--d:270ms">
+    <p class="p-group-label">Track Partner</p>
+    <div class="logo-row">
+      <img class="partner-logo" src="partners/flock.svg" alt="Flock">
+      <img class="partner-logo" src="partners/upstage.svg" alt="Upstage">
+    </div>
+  </div>
+  <div class="fi p-group" style="--d:360ms">
+    <p class="p-group-label">Investment Partner</p>
+    <div class="logo-row">
+      <img class="partner-logo" src="partners/mashup.svg" alt="매쉬업벤처스">
+      <img class="partner-logo partner-logo-sq" src="partners/kakaoventures.jpg" alt="카카오벤처스" style="height:58px">
+      <span style="display:inline-flex;align-items:center;gap:12px"><img class="partner-logo" src="partners/bass.svg" alt="베이스벤처스" style="height:52px"><img class="partner-logo" src="partners/unboundlab.png" alt="언바운드랩" style="filter:grayscale(1) invert(1);height:32px"></span>
+    </div>
+  </div>
+  <div class="fi p-group" style="--d:450ms">
+    <p class="p-group-label">Partner</p>
+    <div class="logo-row">
+      <img class="partner-logo" src="partners/cry.svg" alt="크라이치즈버거">
+      <img class="partner-logo" src="partners/thezonebio.svg" alt="더존바이오">
+      <img class="partner-logo" src="partners/bzcf.svg" alt="BZCF">
+      <img class="partner-logo partner-logo-sq" src="partners/trillionlabs.jpg" alt="트릴리온랩스">
+      <img class="partner-logo" src="partners/optimizerai.png" alt="옵티마이저AI" style="filter:grayscale(1) invert(1)">
+      <img class="partner-logo partner-logo-sq" src="partners/gigr.png" alt="GIGR">
+      <img class="partner-logo partner-logo-sq" src="partners/appvilchat.png" alt="앱빌챗">
+      <svg class="partner-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 48" fill="none" role="img" aria-label="참치상사" style="height:45px;width:auto">
+        <text x="0" y="40" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="44" fill="#000000">Cham</text>
+        <text x="135" y="40" font-family="'Press Start 2P', 'Courier New', monospace" font-weight="900" font-size="36" fill="#00D632">Chi</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- PARTICIPANTS -->
+<section class="sec-black" id="cast">
+  <div class="heading">
+    <div class="fi"><h2 class="h2 h2-white">우리는 이미 30일 전에<br>1조 창업가를 모았습니다.</h2></div>
+    <div class="fi" style="--d:120ms">
+      <p class="sub" style="color:var(--white)">
+        압도적인, 정말 압도적인, <strong>그 어떤 행사도 따라올 수 없는<br>압도적인 Peer 밀도</strong>가 이미 준비되었습니다.
+      </p>
+    </div>
+  </div>
+
+  <!-- GURU CARDS -->
+  <div class="cards-area">
+    <div class="fi sh" style="--d:200ms;margin-bottom:32px">
+      <p class="sh-title" style="color:var(--white)">이 사람이, 심사위원이 아니라</p>
+      <span class="sh-hl sh-hl-dark">참여자라고?</span>
+    </div>
+    <button type="button" class="nav-btn nav-btn-l" onclick="document.getElementById('guru-scroll').scrollBy({left:-376,behavior:'smooth'})" aria-label="이전">&#8592;</button>
+    <button type="button" class="nav-btn nav-btn-r" onclick="document.getElementById('guru-scroll').scrollBy({left:376,behavior:'smooth'})" aria-label="다음">&#8594;</button>
+    <div class="cards-viewport" id="guru-scroll" tabindex="0" role="region" aria-label="주요 참가자 카드">
+      <div class="cards-row">
+        <!-- 이태양 -->
+        <div class="fi p-card" style="--d:280ms">
+          <div class="p-card-top">
+            <img class="p-card-photo" src="gurus/taeyang.jpg" alt="이태양">
+            <div class="p-card-logo-area"><span class="p-card-logo-text">Toss<br>Co-founder</span></div>
+          </div>
+          <div class="p-card-bottom">
+            <p class="p-name">이태양</p>
+            <p class="p-role">토스 공동창업자<br>베이스인베스트먼트 대표</p>
+            <p class="p-bio">대한민국 대표 핀테크 유니콘 공동창업<br>기술과 비즈니스를 동시에 이해하는 빌더</p>
+          </div>
+        </div>
+        <!-- 류기백 -->
+        <div class="fi p-card" style="--d:370ms">
+          <div class="p-card-top">
+            <img class="p-card-photo" src="gurus/ryu.png" alt="류기백">
+            <div class="p-card-logo-area"><img class="p-card-org-logo" src="gurus/fountain.svg" alt="Fountain"></div>
+          </div>
+          <div class="p-card-bottom">
+            <p class="p-name">류기백</p>
+            <p class="p-role">실리콘벨리 출신 유니콘 창업가<br>Fountain 공동 창업자</p>
+            <p class="p-bio">구인·구직 솔루션, Fountain 창업자<br>77개국, 1억 명+ 구직자가 사용하는 플랫폼<br>실리콘벨리에서 기업가치 1.2조원 달성</p>
+          </div>
+        </div>
+        <!-- 이준석 -->
+        <div class="fi p-card" style="--d:460ms">
+          <div class="p-card-top">
+            <img class="p-card-photo" src="gurus/lee.png" alt="이준석">
+            <div class="p-card-logo-area"><img class="p-card-org-logo" src="gurus/assembly.svg" alt="국회"></div>
+          </div>
+          <div class="p-card-bottom">
+            <p class="p-name">이준석</p>
+            <p class="p-role">제 22대 국회의원<br>과학기술정보방송통신위원회 소속</p>
+            <p class="p-bio">서울과학고등학교 13기 조기졸업<br>하버드 대학교 컴퓨터과학 · 경제학 학사<br>클라세스튜디오 대표</p>
+          </div>
+        </div>
+        <!-- 김인기 -->
+        <div class="fi p-card" style="--d:550ms">
+          <div class="p-card-top">
+            <img class="p-card-photo" src="gurus/inki.jpg" alt="김인기" style="filter:grayscale(1)">
+            <div class="p-card-logo-area"><span class="p-card-logo-text">Code States<br>Founder</span></div>
+          </div>
+          <div class="p-card-bottom">
+            <p class="p-name">김인기</p>
+            <p class="p-role">코드스테이츠 창업자</p>
+            <p class="p-bio">한국 개발자 교육 생태계를 개척<br>부트캠프 모델로 수천 명의 개발자 양성</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMBINED: 레전드 개발자 + 스타트업 플레이어 -->
+  <div class="inner">
+    <div class="fi"><h3 style="font-size:36px;font-weight:700;color:var(--white);line-height:1.2">레전드 개발자들과<br>현업 스타트업 플레이어들</h3></div>
+
+    <div class="fi tag-wrap" style="margin-top:46px;--d:180ms">
+      <span class="tag">Nari Labs CTO (YC F25)</span>
+      <span class="tag">Skrr 창업자 · 620만 유저</span>
+      <span class="tag">oh-my-opencode 파운더</span>
+      <span class="tag">레브잇 Dev</span>
+      <span class="tag">네이버 FE Dev</span>
+      <span class="tag">DALPHA AI Engineer</span>
+      <span class="tag">토스 DEUS 개발 리드</span>
+      <span class="tag">토스 서버 Dev</span>
+      <span class="tag">토스 초기멤버</span>
+      <span class="tag">카카오스타일 / 무신사 BE Dev</span>
+      <span class="tag">라인 Android Dev</span>
+      <span class="tag">천만 다운로드 1인 개발자</span>
+      <span class="tag">당근 BE Dev</span>
+      <span class="tag">라쿠텐 Dev</span>
+      <span class="tag">네이버 CIC Dev</span>
+      <span class="tag">두잇 Dev</span>
+      <span class="tag">17개국 오늘의 앱 1인 개발자</span>
+      <span class="tag">서울대 수의예과 · $20M 투자유치</span>
+      <span class="tag">한국 최초 3D SLAM 스캐너 엑싯</span>
+      <span class="tag">한과영 · 디미고 고등학생</span>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px;margin-top:46px;width:100%;">
+      <div class="fi grid-row" style="--d:260ms">
+        <div class="grid-cell"><p class="gc-title">성재용</p><p class="gc-desc">Nari Labs (YC F25) Co-founder & CTO · Hugging Face 트렌딩 1위</p></div>
+        <div class="grid-cell"><p class="gc-title">김현준</p><p class="gc-desc">Skrr Founder · 2005년생 · 마케팅비 0원으로 620만 글로벌 유저</p></div>
+      </div>
+      <div class="fi grid-row" style="--d:350ms">
+        <div class="grid-cell"><p class="gc-title">안서영</p><p class="gc-desc">PetLepathy Founder · 2004년생 · 서울대 수의예과 · SF $20M 밸류에이션</p></div>
+        <div class="grid-cell"><p class="gc-title">이가은</p><p class="gc-desc">Cherish Developer · 1인 개발자 · 17개국 '오늘의 앱' 선정</p></div>
+      </div>
+      <div class="fi grid-row" style="--d:440ms">
+        <div class="grid-cell"><p class="gc-title">이재헌</p><p class="gc-desc">직행 Founder · Backed by 본엔젤스벤처파트너스</p></div>
+        <div class="grid-cell"><p class="gc-title">장민석</p><p class="gc-desc">KAIST 석사 · 한국 최초 아이폰 3D SLAM 스캐너 · 엑싯</p></div>
+      </div>
+      <div class="fi grid-row" style="--d:530ms">
+        <div class="grid-cell"><p class="gc-title">김민국</p><p class="gc-desc">올웨이즈(레브잇) 초기 프로덕트 개발자 · GIST 출신</p></div>
+        <div class="grid-cell"><p class="gc-title">여준호</p><p class="gc-desc">03년생 · GitHub 5,000+ stars · 고2 자퇴 · 19살 토스 TC 2.5억 오퍼 · Meta C&D 수령</p></div>
+      </div>
+      <div class="fi grid-row" style="--d:620ms">
+        <div class="grid-cell"><p class="gc-title">김연규</p><p class="gc-desc">oh-my-openagent 창시자 · GitHub 40K+ stars · npm 1.1M+ DL · TypeScript 한 줄 안 짬</p></div>
+        <div class="grid-cell"><p class="gc-title">허예찬</p><p class="gc-desc">oh-my-claudecode 9.8K stars · LLM 멀티에이전트 퀀트 실거래 운용</p></div>
+      </div>
+      <div class="fi grid-row" style="--d:710ms">
+        <div class="grid-cell"><p class="gc-title">함종현</p><p class="gc-desc">KAIST 전산학부 · ex-토스 · refresh.cv 혼자 개발 · 정보올림피아드 금상</p></div>
+        <div class="grid-cell"><p class="gc-title">용혜림</p><p class="gc-desc">Momo 창업자 · Founders Inc · 3.2만명 AI 커뮤니티 · 2028 올림픽 국대</p></div>
+      </div>
+      <div class="fi grid-row" style="--d:800ms">
+        <div class="grid-cell"><p class="gc-title">정성연</p><p class="gc-desc">06년생 · 디토 인베스트먼트 · 반려견 구독/불륜 탐지기/데이팅앱 개발</p></div>
+        <div class="grid-cell"><p class="gc-title">임도현</p><p class="gc-desc">Sume 공동창업자 · Founders Inc 투자 · Clawra X 트렌딩 #1</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSIONS / FORMAT -->
+<section class="sec-white" id="format">
+  <div class="fi manifesto">
+    <h2 class="manifesto-h" style="color:var(--brand)">심사위원은 없습니다.
+오직 시장에서 증명하십시오.</h2>
+    <p class="manifesto-body" style="color:var(--brand)">누군가의 입맛에 맞출 필요가 없습니다. 오직 시장 지표만을 봅니다.
+
+스트릿 우먼 파이터는 댄서를,
+흑백요리사는 요리사를 무대 위에 세웠다.
+
+THE 해커톤은 <strong class="manifesto-bold">프로덕트 빌더를 세계 앞에 세운다.</strong></p>
+  </div>
+
+  <div class="fi sh" style="--d:140ms">
+    <p class="sh-title" style="color:var(--brand)">콘텐츠의 핵심 서사</p>
+    <span class="sh-hl sh-hl-light">Revenue Mission</span>
+  </div>
+
+  <div class="cols" style="margin-top:16px;">
+    <div class="col">
+      <div class="fi sub-card" style="--d:220ms">
+        <div><p class="sub-card-title">계급장은 없다</p><p class="sub-card-desc">국회의원도, 유니콘 창업자도 같은 출발선</p></div>
+        <img class="sub-card-icon" src="tracks/revenue.svg" alt="">
+      </div>
+      <div class="fi main-card" style="--d:300ms">
+        <div>
+          <p class="main-card-title">실제 결제 금액으로만 승부하다</p>
+          <p class="main-card-desc">3.21(토) — 3.27(금) 23:59 동안 발생한 결제만 집계</p>
+        </div>
+        <ul class="notes">
+          <li>LOI, MOU 등 비금전 계약, 테스트, 가상, 예약 결제, 환불 불인정</li>
+          <li>3.15(일) 사전 PG 교육 워크샵 제공</li>
+          <li>polar.sh 활용 (사업자 없이 결제 받을 수 있는 솔루션)</li>
+          <li>시청자가 곧 유저 — 콘텐츠와 프로덕트의 경계가 사라진다</li>
+        </ul>
+        <div>
+          <div class="ratio-row">
+            <div class="ratio-label"><span class="ratio-text">결제 금액 지표</span><span class="ratio-val">80%</span></div>
+            <div class="ratio-label" style="align-items:flex-end"><span class="ratio-text">Peer Review</span><span class="ratio-val">20%</span></div>
+          </div>
+          <div class="bar-row"><div class="bar-80"></div><div class="bar-20"></div></div>
+        </div>
+      </div>
+      <div class="prize-grid">
+        <div class="fi prize-card" style="--d:380ms">
+          <img class="prize-icon" src="tracks/trophy.svg" alt="">
+          <div><p class="prize-rank">1등 (1팀)</p><p class="prize-amount">₩3,000,000</p></div>
+        </div>
+        <div class="fi prize-card" style="--d:470ms">
+          <img class="prize-icon" src="tracks/trophy.svg" alt="">
+          <div><p class="prize-rank">2등 (1팀)</p><p class="prize-amount">₩2,000,000</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="fi sub-card" style="--d:260ms">
+        <div><p class="sub-card-title">세대를 넘는 대결</p><p class="sub-card-desc">2005년생 고등학생 vs 연쇄 창업가</p></div>
+      </div>
+      <div class="fi main-card" style="--d:340ms">
+        <div>
+          <p class="main-card-title">30시간의 기적 — Vibe Coding 시대</p>
+          <p class="main-card-desc">AI가 코딩의 진입장벽을 허문 지금, 의지만 있다면 누구든 실현 가능</p>
+        </div>
+        <ul class="notes">
+          <li>1박 2일 오프라인 개발 → 6일 시장 검증 → 시상식</li>
+          <li>요리처럼 보여줄 수는 없고, 노래처럼 들려줄 수는 없지만</li>
+          <li>프로덕트는 대중이 직접 써볼 수 있다</li>
+          <li>시청자 = 얼리어답터 = 제품 검증 파트너</li>
+        </ul>
+        <div>
+          <div class="ratio-row">
+            <div class="ratio-label"><span class="ratio-text">에피소드 3편 구성</span><span class="ratio-val">EP01—03</span></div>
+            <div class="ratio-label" style="align-items:flex-end"><span class="ratio-text">글로벌 OTT 목표</span><span class="ratio-val">2026.12</span></div>
+          </div>
+          <div class="bar-row"><div class="bar-80"></div><div class="bar-20"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="sec-black" id="schedule">
+  <div class="heading">
+    <div class="fi"><h2 class="h2 h2-white">우리는 판을 만듭니다.</h2></div>
+    <div class="fi" style="--d:120ms">
+      <p class="sub" style="color:var(--white)">
+        만나기 한국에서 가장 어려운 사람들과<br>
+        <strong>계급장 떼고 붙어볼 수 있는</strong><br><br>
+        <strong>그런 판을 만듭니다.</strong>
+      </p>
+    </div>
+  </div>
+
+  <div class="inner">
+    <div class="fi sh" style="--d:200ms">
+      <p class="sh-title" style="color:var(--white)">1박 2일 오프라인 일정</p>
+      <span class="sh-hl sh-hl-dark">그리고 지표를 증명하는 일주일</span>
+    </div>
+    <div class="zigzag" style="margin-top:32px;">
+      <div class="zz-top">
+        <div class="fi zz-col" style="--d:260ms"><div class="zz-card"><p class="zz-date">3월 8일 (일)</p><p class="zz-title">모집 및 참가자 확정</p></div><div class="zz-branch"></div></div>
+        <div class="fi zz-col" style="--d:350ms"><div class="zz-card"><p class="zz-date">3월 15일 (일)</p><p class="zz-title">PG 워크숍 및 교육</p></div><div class="zz-branch"></div></div>
+        <div class="fi zz-col" style="--d:440ms"><div class="zz-card"><p class="zz-date">3월 22일 ~ 27일</p><p class="zz-title">세일즈 및 지표 증명</p></div><div class="zz-branch"></div></div>
+      </div>
+      <div class="zz-hline"></div>
+      <div class="zz-bottom">
+        <div class="fi zz-col" style="--d:320ms"><div class="zz-branch"></div><div class="zz-card"><p class="zz-date">3월 14일 (토)</p><p class="zz-title">배정된 팀 공개</p></div></div>
+        <div class="fi zz-col" style="--d:410ms"><div class="zz-branch"></div><div class="zz-card"><p class="zz-date">3월 21일 ~ 22일</p><p class="zz-title">1차 행사, 프로덕트 개발</p></div></div>
+        <div class="fi zz-col" style="--d:500ms"><div class="zz-branch"></div><div class="zz-card"><p class="zz-date">3월 28일 (토)</p><p class="zz-title">상위 10팀 발표 후 시상식</p></div></div>
+      </div>
+    </div>
+    <div class="mobile-tl" style="margin-top:20px;">
+      <div class="fi mobile-tl-card" style="--d:240ms"><p class="zz-date">3월 8일</p><p class="zz-title">모집 및 참가자 확정</p></div>
+      <div class="fi mobile-tl-card" style="--d:320ms"><p class="zz-date">3월 14일</p><p class="zz-title">배정된 팀 공개</p></div>
+      <div class="fi mobile-tl-card" style="--d:400ms"><p class="zz-date">3월 15일</p><p class="zz-title">PG 워크숍 및 교육</p></div>
+      <div class="fi mobile-tl-card" style="--d:480ms"><p class="zz-date">3월 21일 ~ 22일</p><p class="zz-title">1차 행사, 프로덕트 개발</p></div>
+      <div class="fi mobile-tl-card" style="--d:560ms"><p class="zz-date">3월 22일 ~ 27일</p><p class="zz-title">세일즈 및 지표 증명</p></div>
+      <div class="fi mobile-tl-card" style="--d:640ms"><p class="zz-date">3월 28일</p><p class="zz-title">상위 10팀 발표 후 시상식</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTION -->
+<section class="sec-white" id="production">
+  <div class="fi manifesto" style="margin-bottom:64px">
+    <h2 class="manifesto-h" style="color:var(--brand)">CJ ENM 출신 PD가 이끄는<br>25명의 전문 제작진.</h2>
+    <p class="manifesto-body" style="color:var(--brand)">대기업 프로덕션 리드 경험의 메인 PD를 중심으로,
+영화제 수상 · 20+ 작품 참여 경력의 실전 제작진이 현장 전체를 기록합니다.</p>
+  </div>
+
+  <div class="fi sh" style="--d:140ms">
+    <p class="sh-title" style="color:var(--brand)">제작진 구성</p>
+    <span class="sh-hl sh-hl-light">25명 · 4팀</span>
+  </div>
+
+  <div class="cols" style="margin-top:16px;">
+    <div class="col">
+      <div class="fi sub-card" style="--d:220ms"><div><p class="sub-card-title">기획팀 5명</p><p class="sub-card-desc">광고창작전공 · 콘텐츠 기획 연출</p></div></div>
+      <div class="fi sub-card" style="--d:310ms"><div><p class="sub-card-title">촬영팀 16명</p><p class="sub-card-desc">방송영상 · 영화전공 · 메인 촬영진</p></div></div>
+    </div>
+    <div class="col">
+      <div class="fi sub-card" style="--d:260ms"><div><p class="sub-card-title">스케치팀 2명</p><p class="sub-card-desc">사진전공 · 현장 스틸 촬영</p></div></div>
+      <div class="fi sub-card" style="--d:350ms"><div><p class="sub-card-title">편집팀 2명</p><p class="sub-card-desc">방송영상 · 영화전공 · 후반 편집</p></div></div>
+    </div>
+  </div>
+
+  <div class="fi sh" style="margin-top:80px;--d:200ms">
+    <p class="sh-title" style="color:var(--brand)">장비 현황</p>
+    <span class="sh-hl sh-hl-light">8+ 카메라 · 3 짐벌 · 1 드론</span>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:16px;width:var(--cw);max-width:100%;margin-top:16px;">
+    <div class="fi grid-row" style="--d:280ms">
+      <div class="grid-cell" style="border-color:var(--black)"><p class="gc-title" style="color:var(--brand)">Sony A7M4 x2</p><p class="gc-desc" style="color:rgba(0,0,0,0.6)">메인 시네마 카메라</p></div>
+      <div class="grid-cell" style="border-color:var(--black)"><p class="gc-title" style="color:var(--brand)">Canon R5M2</p><p class="gc-desc" style="color:rgba(0,0,0,0.6)">스틸 + 영상</p></div>
+      <div class="grid-cell" style="border-color:var(--black)"><p class="gc-title" style="color:var(--brand)">Sony A7C</p><p class="gc-desc" style="color:rgba(0,0,0,0.6)">24-70GM 렌즈</p></div>
+    </div>
+    <div class="fi grid-row" style="--d:370ms">
+      <div class="grid-cell" style="border-color:var(--black)"><p class="gc-title" style="color:var(--brand)">DJI Avata 2</p><p class="gc-desc" style="color:rgba(0,0,0,0.6)">드론 + RS3 짐벌</p></div>
+      <div class="grid-cell" style="border-color:var(--black)"><p class="gc-title" style="color:var(--brand)">Sony A7M5</p><p class="gc-desc" style="color:rgba(0,0,0,0.6)">최신 풀프레임</p></div>
+      <div class="grid-cell" style="border-color:var(--black)"><p class="gc-title" style="color:var(--brand)">Sony A7M3 x2</p><p class="gc-desc" style="color:rgba(0,0,0,0.6)">서브 카메라</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW -->
+<section class="sec-black" id="whynow">
+  <div class="heading">
+    <div class="fi"><h2 class="h2 h2-white">K-언스크립티드가<br>글로벌을 장악하는 지금.</h2></div>
+    <div class="fi" style="--d:120ms">
+      <p class="sub" style="color:var(--white)">
+        흑백요리사가 한국 언스크립티드 최초 Netflix 글로벌 1위를 달성했습니다.<br>
+        <strong>THE 해커톤은 그 다음 타자입니다.</strong>
+      </p>
+    </div>
+  </div>
+
+  <div class="stat-row fi" style="--d:240ms">
+    <div class="stat-box"><div class="stat-num">$2.5B</div><div class="stat-label">Netflix 한국 투자<br>(2023-2027)</div></div>
+    <div class="stat-box"><div class="stat-num">2.5x</div><div class="stat-label">K-언스크립티드 성장<br>(2022→2024)</div></div>
+    <div class="stat-box"><div class="stat-num">2.25억</div><div class="stat-label">글로벌 한류 팬<br>(KOFICE 2023)</div></div>
+    <div class="stat-box"><div class="stat-num">1/10</div><div class="stat-label">K-드라마 대비<br>언스크립티드 제작비</div></div>
+  </div>
+
+  <div class="inner">
+    <div class="fi sh" style="--d:200ms">
+      <p class="sh-title" style="color:var(--white)">7개 글로벌 포맷 비교 분석</p>
+      <span class="sh-hl sh-hl-dark">시청자→유저 전환: THE 해커톤 유일</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-top:32px;">
+      <div class="fi grid-row" style="--d:280ms">
+        <div class="grid-cell" style="flex:3"><p class="gc-title">흑백요리사가 증명한 공식</p><p class="gc-desc">3주 연속 Netflix 글로벌 비영어 1위 (한국 언스크립티드 최초). 28개국 TOP10. 핵심 성공 공식: 계급 역전 서사 + 객관적 공정 평가. THE 해커톤은 이 공식을 그대로 계승합니다.</p></div>
+        <div class="grid-cell" style="flex:2"><p class="gc-title">전례 없는 차별점</p><p class="gc-desc">요리는 시청자가 맛볼 수 없고, 댄스는 따라 출 수 없습니다. 그러나 프로덕트는 시청자가 직접 사용할 수 있습니다. 콘텐츠 소비가 곧 제품 사용으로 전환되는 유일한 포맷.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE ASK -->
+<section class="sec-white" id="ask">
+  <div class="fi manifesto" style="margin-bottom:64px">
+    <h2 class="manifesto-h" style="color:var(--brand)">EO 네트워크를 통한<br>글로벌 배급.</h2>
+    <p class="manifesto-body" style="color:var(--brand)">EO의 20,000명 글로벌 창업가 네트워크(80개국)는
+THE 해커톤 콘텐츠의 가장 이상적인 <strong class="manifesto-bold">글로벌 배급 채널</strong>입니다.
+
+전원 연매출 $1M 이상 검증 창업자.
+의사결정권자 밀도가 가장 높은 글로벌 네트워크.</p>
+  </div>
+
+  <div class="fi sh" style="--d:140ms">
+    <p class="sh-title" style="color:var(--brand)">파트너십 제안</p>
+    <span class="sh-hl sh-hl-light">The Ask</span>
+  </div>
+
+  <div class="cols" style="margin-top:16px;">
+    <div class="col">
+      <div class="fi sub-card" style="--d:220ms"><div><p class="sub-card-title">01 — 요청</p><p class="sub-card-desc">글로벌 배급 파트너십</p></div></div>
+      <div class="fi main-card" style="--d:300ms">
+        <div>
+          <p class="main-card-title">글로벌 배급 채널 확보</p>
+          <p class="main-card-desc">EO 네트워크를 통한 80개국 동시 배급</p>
+        </div>
+        <ul class="notes">
+          <li>EO 채널을 통한 글로벌 콘텐츠 배급</li>
+          <li>시즌 2+ 글로벌 참가자 모집 채널</li>
+          <li>에피소드 방영 후 EO 투자자 연결</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="fi sub-card" style="--d:260ms"><div><p class="sub-card-title">02 — 제공</p><p class="sub-card-desc">파트너가 얻는 가치</p></div></div>
+      <div class="fi main-card" style="--d:340ms">
+        <div>
+          <p class="main-card-title">글로벌 OTT 브랜딩 노출</p>
+          <p class="main-card-desc">K-스타트업 생태계 × EO 네트워크 연결</p>
+        </div>
+        <ul class="notes">
+          <li>2026.03 — 1차 촬영 완료 · 편집 착수</li>
+          <li>2026.04~06 — 후반 제작 · 파트너십 확정</li>
+          <li>2026.H2 — 글로벌 배포 · 시즌 2 기획</li>
+          <li>2026.12 — 글로벌 OTT 송출 목표</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <p class="footer-brand">THE 해커톤</p>
+    <div style="display:flex;flex-direction:column;gap:10px;padding:10px 0;">
+      <p class="footer-tag">심사위원 없이, 오직 시장에서 증명하라</p>
+      <a class="footer-tag" href="mailto:team@thehackathon.org" style="text-decoration:none;">team@thehackathon.org</a>
+      <p class="footer-tag">010-6495-0381 (최동인)</p>
+    </div>
+    <div class="footer-socials">
+      <a class="footer-social" href="https://linkedin.com" target="_blank" rel="noopener noreferrer"><img src="sns/linkedin.svg" alt="LinkedIn"></a>
+      <a class="footer-social" href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="sns/instagram.png" alt="Instagram"></a>
+      <a class="footer-social" href="https://youtube.com" target="_blank" rel="noopener noreferrer"><img src="sns/youtube.svg" alt="YouTube"></a>
+    </div>
+    <p class="footer-copy">Content Production Deck v3.0 — 2026.03.20 — Confidential<br>Copyright 2026 THE 해커톤. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('v'); observer.unobserve(entry.target); }
+  });
+}, { threshold: 0.05 });
+document.querySelectorAll('.fi').forEach(el => {
+  const rect = el.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 1.1 && rect.bottom > 0) { el.classList.add('v'); }
+  else { observer.observe(el); }
+});
+</script>
+
+</body>
+</html>
